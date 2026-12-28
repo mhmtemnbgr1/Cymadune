@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cymadune</title>
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sand" aria-label="Titreşen kum plakası"></canvas>
+
+<header class="topbar">
+<div class="now">
+  <div class="card">
+    <img class="logo" src="icon.png" alt="">
+    <h1 id="title">Cymadune</h1>
+    <p id="meta">Bir şarkı ekle, kum onun şeklini alsın</p>
+  </div>
+</div>
+
+<nav class="top fade">
+  <button id="libbtn" aria-expanded="false" aria-controls="library">Şarkılar</button>
+  <button id="nightbtn" class="toggle">Gece</button>
+  <button id="setbtn" aria-expanded="false" aria-controls="atelier">Atölye</button>
+  <button id="full" title="Tam ekran (F)">Tam ekran</button>
+  <button id="lang">EN</button>
+</nav>
+</header>
+
+<div class="bottom">
+<div class="start" id="start">
+  <button id="demo" class="primary">Örnek şarkıyı çal</button>
+  <button id="addfirst">Kendi şarkını ekle</button>
+</div>
+
+<div class="dock">
+  <div class="keys">
+    <button id="prev" class="pebble" title="Önceki (Z)" aria-label="Önceki"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM14 3v10L6 8z"/></svg></button>
+    <button id="play" class="pebble big" title="Çal veya duraklat (boşluk)" aria-label="Çal"><svg viewBox="0 0 16 16"><path id="playicon" d="M5 2v12l9-6z"/></svg></button>
+    <button id="next" class="pebble" title="Sonraki (B)" aria-label="Sonraki"><svg viewBox="0 0 16 16"><path d="M11 3h2v10h-2zM2 3l8 5-8 5z"/></svg></button>
+  </div>
+  <span class="time" id="elapsed">0:00</span>
+  <canvas id="trail" role="slider" tabindex="0" aria-label="Şarkıda konum" aria-valuemin="0" aria-valuemax="100"></canvas>
+  <span class="time" id="length">0:00</span>
+  <input type="range" id="volume" min="0" max="100" value="70" aria-label="Ses düzeyi" title="Ses">
+</div>
+</div>
+
+<aside class="drawer" id="library" aria-label="Şarkılar" hidden>
+  <div class="drawerhead"><h2>Şarkılar</h2><button class="close" aria-label="Kapat">✕</button></div>
+  <p class="hint" id="empty">Her şarkı eklendiğinde kendi kum portresi çizilir. Dosyaları pencereye de sürükleyebilirsin.</p>
+  <ul id="list"></ul>
+  <div class="row">
+    <button id="addfiles">Şarkı ekle</button>
+    <button id="adddir">Klasör ekle</button>
+    <button id="clear">Listeyi boşalt</button>
+  </div>
+  <div class="row">
+    <button id="shuffle" class="toggle">Karışık</button>
+    <button id="repeat" class="toggle">Tekrar</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="atelier" aria-label="Atölye" hidden>
+  <div class="drawerhead"><h2>Atölye</h2><button class="close" aria-label="Kapat">✕</button></div>
+
+  <h3>Kum ekolayzır</h3>
+  <p class="hint">Yığınları yukarı aşağı sürükle.</p>
+  <canvas id="eq" width="520" height="240" tabindex="0" aria-label="On bantlı ekolayzır. Sol sağ ok bant seçer, yukarı aşağı ok düzeyi değiştirir."></canvas>
+  <div class="row"><select id="preset" aria-label="Hazır ayar"></select></div>
+
+  <h3>Çöl</h3>
+  <div class="row"><button id="wormbtn" class="toggle">Kum solucanı</button></div>
+
+  <h3>Kum</h3>
+  <div class="swatches" role="group" aria-label="Kum rengi" id="swatches"></div>
+  <div class="row">
+    <select id="grains" aria-label="Tane sayısı">
+      <option value="384">150 bin tane</option>
+      <option value="512" selected>260 bin tane</option>
+      <option value="720">520 bin tane</option>
+    </select>
+    <button id="scatter" title="S">Kumu saç</button>
+  </div>
+  <label class="field">Bakış açısı<input type="range" id="tilt" min="0" max="100" value="62"></label>
+  <label class="field">Denge<input type="range" id="balance" min="-100" max="100" value="0"></label>
+</aside>
+
+<input type="file" id="filepick" accept="audio/*" multiple hidden>
+<input type="file" id="dirpick" webkitdirectory hidden>
+<audio id="audio" preload="auto"></audio>
+<script src="i18n.js"></script>
+<script src="library.js"></script>
+<script src="sand.js"></script>
+<script src="worm.js"></script>
+<script src="audio.js"></script>
+<script src="analyze.js"></script>
+<script src="trail.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

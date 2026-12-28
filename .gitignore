@@ -1,0 +1,3 @@
+# derlenen programlar
+*.exe
+__pycache__/
